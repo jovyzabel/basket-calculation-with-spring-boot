@@ -1,0 +1,47 @@
+GET http://localhost:8082/api/v1/client-pro
+###
+GET http://localhost:8082/api/v1/client-human
+###
+GET http://localhost:8082/api/v1/products
+###
+GET http://localhost:8082/api/v1/baskets
+###
+GET http://localhost:8082/api/v1/basket-line
+###
+POST http://localhost:8082/api/v1/products
+Content-Type: application/json
+
+{
+  "id": null,
+  "name": "HP Pro Book Elite",
+  "type": "LAPTOP",
+  "price": null
+}
+###
+POST http://localhost:8082/api/v1/basket-line
+Content-Type: application/json
+
+{
+  "id": null,
+  "quantity": 2,
+  "product_id": 4
+  "basket_id":null,
+}
+###
+POST http://localhost:8082/api/v1/baskets
+Content-Type: application/json
+
+{
+  "clientHumanId": 3,
+  "clientProId": null,
+  "lines": [
+    {
+      "productId": 5,
+      "quantity": 2
+    },
+    {
+      "productId": 1,
+      "quantity": 1
+    }
+  ]
+}
